@@ -9,7 +9,7 @@ Connect the Pixhawk’s TELEM2 port to the RPi’s Ground, TX and RX pins as sho
 The RPi can be powered by connecting the red V+ cable to the +5V pin (as shown above) or from USB in (for example, using a separate 5V BEC hooked up to the USB power).
 
 ### Tip
-> Powering via USB is recommended as it is typically safer - because the input is regulated. If powering via USB, do not also connect the +5V pin as shown (still connect common ground)> 
+> Powering via USB is recommended as it is typically safer - because the input is regulated. If powering via USB, do not also connect the +5V pin as shown (still connect common ground) 
 
 ### Setup the RPi
 The easiest way to setup the RPi is to flash one of the existing APSync images:
