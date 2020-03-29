@@ -14,12 +14,17 @@ The RPi can be powered by connecting the red **V+ cable** to the **+5V pin**(as 
 
 ### Setup the RPi
 The easiest way to setup the RPi is to flash one of the existing APSync images:
-●* 	purchase a formatted 8GB or 16GB SD card (16GB is better because some 8GB cards will not be quite large enough to fit the image) and insert into your laptop/desktop computer’s SD card slot
-●* 	download the latest image from firmware.ardupilot.org. Look for the file starting with “apsync-rpi”.
-●* 	extract the image. On Windows you may use 7-zip.
-●* 	For Windows download and install Win32DiskImager and follow the instructions here.
-●* 	For Linux follow these instructions.
-●* 	For Mac follow these instructions.
+
+* purchase a formatted 8GB or 16GB SD card (16GB is better because some 8GB cards will not be quite large enough to fit the image) and insert into your laptop/desktop computer’s SD card slot
+
+* download the latest image from firmware.ardupilot.org. Look for the file starting with “apsync-rpi”.
+
+
+* extract the image. On Windows you may use 7-zip.
+
+
+* For Windows download and install **Win32DiskImager** and follow the instructions here.
+
 
 ### Note
 
