@@ -7,9 +7,10 @@ This page explains how to connect and configure a Raspberry Pi (RPi) 3 B+ so tha
 
 Connect the Pixhawk’s TELEM2 port to the RPi’s Ground, TX and RX pins as shown in the image above. in functions can be found here.
 The RPi can be powered by connecting the red V+ cable to the +5V pin (as shown above) or from USB in (for example, using a separate 5V BEC hooked up to the USB power).
-Tip
-Powering via USB is recommended as it is typically safer - because the input is regulated. If powering via USB, do not also connect the +5V pin as shown (still connect common ground).
-Setup the RPi
+### Tip
+> Powering via USB is recommended as it is typically safer - because the input is regulated. If powering via USB, do not also connect the +5V pin as shown (still connect common ground).> 
+
+### Setup the RPi
 The easiest way to setup the RPi is to flash one of the existing APSync images:
 ●	purchase a formatted 8GB or 16GB SD card (16GB is better because some 8GB cards will not be quite large enough to fit the image) and insert into your laptop/desktop computer’s SD card slot
 ●	download the latest image from firmware.ardupilot.org. Look for the file starting with “apsync-rpi”.
