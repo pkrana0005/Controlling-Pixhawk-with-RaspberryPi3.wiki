@@ -43,7 +43,7 @@ To avoid the requirement to plug a keyboard, mouse and HDMI screen into your RPi
 ○	Connect the Ethernet LAN cable between the RPi and your desktop/laptop computer. Open the control panel’s Network and Sharing Center, click on the network connection through which your desktop/laptop is connected to the internet, select properties and then in the sharing tab, select “Allow other networks to connect through this computer’s Internet connection”
 
 2.	Determine the RPi’s IP address:
-○	If you have access to the RPi’s terminal screen (i.e.you have a screen, keyboard, mouse connected) you can use the /sbin/ifconfig command.
+○	If you have access to the RPi’s terminal screen (i.e.you have a screen, keyboard, mouse connected) you can use the `/sbin/ifconfig` command.
 
 ![](https://github.com/pkrana0005/Controlling-Pixhawk-with-RaspberryPi3/blob/master/Images/02.jpg)
 
@@ -188,6 +188,7 @@ Move a specific waypoint to a new location. When entered, a new location can be 
 **wp loop**
 
 Closes the loop on a mission, allowing the PIXHAWK to repeat a mission.
+
 `wp remove`
 
 **Remove a specific waypoint from the mission.**
@@ -199,84 +200,106 @@ The the specified waypoint as the current waypoint. The mission will be run from
 `wp set 6`
 
 **wp undo**
+
 Reverts the last waypoint change or edit. Only the last change made via the wp command can be undone.
 `wp undo`
 
 **Using a GUI**
+
 The map module includes methods for viewing and editing waypoints on a map.
 
 **Geofence**
+
 The geofence represents a hard limit to where the UAV will not fly beyond. It is useful for preventing runaway UAVs (barring other software/hardware issues). If it breaches the fence the failsafe will be activated, returning it to the home point.
+
 It is represented as an arbitrary polygon of waypoints around the flying area in the fixed-wing PIXHAWK. In Arducopter, it is a radius and altitude parameter(s) representing a cylinder around the flying area.
 A fence menu is available on the GUI console.
 
 **fence list**
+
 View the currently loaded geofence on the APM.
 
 **fence load**
+
 Load a new set of geofence coordinates from file.
 `fence load filename.txt`
 
 **fence save**
+
 Save the set of current geofence coordinates to file.
 `fence save filename.txt`
 
 **fence draw**
+
 Draw the geofence on the map (if loaded).
 
 **fence enable**
+
 Enable the geofence failsafe.
 
 **fence disable**
+
 Disable the geofence failsafe.
 
 **fence clear**
+
 Deletes all geofence coordinates.
 
 **fence move**
+
 Move a specific fence coordinate to a new location. When entered, a new location can be selected on the map window. This requires the map module to be loaded.
 fence move 6
 
-fence remove
+**fence remove**
 Remove a specific geofence coordinate.
 `fence remove 6`
 
 **Rally Points**
+
 Rally points are a list of home points for the APM. On entering a failsafe mode (and the parameters are set to return home) the APM will fly the UAV to the nearest rally point. Note that a maximum of 5 rally points are supported per PIXHAWK.
 
 This is useful during long range flights, where it would be safer for the UAV to return to a closer home point rather than flying all the way back to the original home point.
 A rally menu is available on the GUI console.
 
 **rally list**
+
 View the currently loaded rally points on the APM.
 
 **rally load**
+
 Load a new set of rally points from file.
 `rally load filename.txt`
 
 **rally save**
+
 Save the set of current rally points to file.
 `rally save filename.txt`
 
 **rally clear**
+
 Delete the rally points from the APM.
 
 **rally move**
+
 Move a specific rally point to a new location. When entered, a new location can be selected on the map window. This requires the map module to be loaded.
 `rally move 6`
 
 **rally add**
+
 Add a new rally point. When entered, a location can be selected on the map window. This requires the map module to be loaded.
 
 **rally remove**
+
 Remove a specific rally point.
 `rally remove 6`
 
 **rally land**
+
 Command the APM to land from a rally point. See this DIYDrones article for full details.
 `rally land`
 
 ### Parameters
+
 Parameters refer to the settings and configuration of the APM. The following commands can be used to view and change the parameters:
 
 Any specific parameter can be tab-completed. Otherwise, a list of possible parameters is shown.
@@ -286,31 +309,38 @@ Any specific parameter can be tab-completed. Otherwise, a list of possible param
 View all current parameters on the APM.
 
 **param set**
+
 Change a specified parameter to a particular value.
 `param set FLTMODE1 9`
 
 **param save**
+
 Save all current parameters on the APM to file.
 `param save filename.parm`
 
 **param load**
+
 Load parameters from file to the APM. Only the parameters in the file will be overwritten.
 `param load filename.parm`
 
 **param diff**
+
 View the differences between the parameters in a file and what is currently on the APM.
 `param diff filename.parm`
 
 **Wildcards**
+
 Any of the above commands can be filtered by using wildcards, if only a particular subset of parameters needs to be manipulated.
 `param show FLTMODE*`
 `param load RC1*`
 
 **param download**
+
 Downloads the parameter definitions from the Internet and into a local cache.
 `param download`
 
 **param help**
+
 Shows further information (usage, notes) of the specified parameter.
 `param help FLTMODE1`
 
@@ -349,6 +379,7 @@ A specific mode is guided. By entering guided alt (where alt is the desired alti
 Fly to the last clicked point on the map, or specified longitude and latitude. Requires an altitude: > guided ALTITUDE>  or > guided LAT LON ALTITUDE> 
 
 **Calibration**
+
 There are several commands to calibrate the various sensors on the APM:
 
 **accelcal**
@@ -389,46 +420,63 @@ Magnetometer (compass) calibration to account for any soft-iron sources on the U
 
 **ahrstrim**
 
-Do a > AHRS trim> .
+Do a >AHRS trim>
 
-System Commands
+### System Commands
+
 There are a number of overall system and miscellaneous commands:
-reboot
+
+`reboot`
 Reboots the APM.
-setup
+
+`setup`
 Goes into the setup (CLI) mode of the APM.
-rc
+
+`rc`
+
 Override a RC (input) channel. This value remains in effect until a value of 0 is set. Uses the form of rc chan value. Use all to set a global value for all RC channels.
-rc 1 1000
-rc all 0
+> rc 1 1000
+rc all 0> 
 
-time
+`time`
 Displays the current time from the autopilot, if supported. The time in brackets is the ground station time.
-script
-Runs a text file containing MAVProxy commands, much like the Startup Scripts.
-shell
-Run a shell command.
-status
-Shows the latest packets received from the autopilot. Useful for reading the state of the UAV.
-exit
-Exits MAVProxy.
-Note
-This requires the “requireexit” option to be true in order to work. This can be done via the following command:
-set requireexit True
 
-Whenever the RPi connects to the Pixhawk, three files will be created in the /home/pi/MyCopter/logs/YYYY-MM-DD directory:
-●	mav.parm : a text file with all the parameter values from the Pixhawk
-●	flight.tlog : a telemetry log including the vehicles altitude, attitude, etc which can be opened using the mission planner (and a number of other tools)
-●	flight.tlog.raw : all the data in the .tlog mentioned above plus any other serial data received from the Pixhawk which might include non-MAVLink formatted messages like startup strings or debug output
+`script`
+Runs a text file containing MAVProxy commands, much like the Startup Scripts.
+
+`shell`
+Run a shell command.
+
+`status`
+Shows the latest packets received from the autopilot. Useful for reading the state of the UAV.
+
+`exit`
+Exits MAVProxy.
+
+### Note
+> This requires the “requireexit” option to be true in order to work. This can be done via the following command:> 
+
+`set requireexit True`
+
+Whenever the RPi connects to the Pixhawk, three files will be created in the > /home/pi/MyCopter/logs/YYYY-MM-DD>  directory:
+
+●	`mav.parm` : a text file with all the parameter values from the Pixhawk
+
+●	`flight.tlog` : a telemetry log including the vehicles altitude, attitude, etc which can be opened using the mission planner (and a number of other tools)
+
+●	`flight.tlog.raw` : all the data in the .tlog mentioned above plus any other serial data received from the Pixhawk which might include non-MAVLink formatted messages like startup strings or debug output.
+
 If you wish to connect to the MAVProxy application that has been automatically started you can log into the RPi and type:
-sudo screen -x
+`sudo screen -x`
 
 To learn more about using MAVProxy please read the MAVProxy documentation.
+
 It is also worth noting that MAVProxy can do a lot more than just provide access to your Pixhawk. By writing python extension modules for MAVProxy you can add sophisticated autonomous behaviour to your vehicle. A MAVProxy module has access to all of the sensor information that your Pixhawk has, and can control all aspects of the flight. To get started with MAVProxy modules please have a look at the existing modules in the MAVProxy source code.
 
-Connecting with the Mission Planner
-The Pixhawk will respond to MAVLink commands received through Telemetry 1 and Telemetry 2 ports (see image at top of this page) meaning that both the RPi and the regular ground station (i.e. Mission planner, etc) can be connected. In addition it is possible to connect the Mission Planner to the MAVProxy application running on the RPi Primarily this means adding an --out <ipaddress>:14550 to the MAVProxy startup command with the being the address of the PC running the mission planner. On windows the ipconfig can be used to determine that IP address. On the computer used to write this wiki page the MAVProxy command became:
-mavproxy.py --master=/dev/ttyS0 --baudrate 921600 --out 192.168.49.102:14550 --aircraft MyCopter
+## Connecting with the Mission Planner
+
+The Pixhawk will respond to MAVLink commands received through Telemetry 1 and Telemetry 2 ports (see image at top of this page) meaning that both the RPi and the regular ground station (i.e. Mission planner, etc) can be connected. In addition it is possible to connect the Mission Planner to the MAVProxy application running on the RPi Primarily this means adding an `--out <ipaddress>:14550` to the MAVProxy startup command with the being the address of the PC running the mission planner. On windows the ipconfig can be used to determine that IP address. On the computer used to write this wiki page the MAVProxy command became:
+`mavproxy.py --master=/dev/ttyS0 --baudrate 921600 --out 192.168.49.102:14550 --aircraft MyCopter`
 
 Connecting with the mission planner is shown below:
 
