@@ -33,9 +33,9 @@ The easiest way to setup the RPi is to flash one of the existing APSync images:
 ### Setting up the Pixhawk
 
 Connect to the Pixhawk with a ground station (i.e. Mission Planner) and set the following parameters:
-* > SERIAL2_PROTOCOL = 1  (the default) to enable MAVLink on the serial port.
-* > SERIAL2_BAUD = 921  so the Pixhawk can communicate with the RPi at 921600 baud.
-* > LOG_BACKEND_TYPE = 3  if you are using APSync to stream the dataflash log files to the RPi
+*  **SERIAL2_PROTOCOL = 1**  (the default) to enable MAVLink on the serial port.
+*  **SERIAL2_BAUD = 921**  so the Pixhawk can communicate with the RPi at 921600 baud.
+*  **LOG_BACKEND_TYPE = 3**  if you are using APSync to stream the dataflash log files to the RPi
 
 ### Connecting to RPi with an SSH/Telnet client
 
