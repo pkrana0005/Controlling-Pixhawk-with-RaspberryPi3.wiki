@@ -102,7 +102,8 @@ And then “Serial” to disable OS use of the serial connection:
 
 > In the latest Rapbian Stretch, these settings will be found in “**Interfacing Options**”
 
-You may **disable** the  **serial login shell**  and keep **serial interface**  **enabled**
+You may **disable** the  **serial login shell**  and keep **serial interface**  **enabled**.
+
 Reboot the Raspberry Pi when you are done.
 
 ### Testing the connection
@@ -110,22 +111,27 @@ Reboot the Raspberry Pi when you are done.
 To test the RPi and Pixhawk are able to communicate with each other first ensure the RPi and Pixhawk are powered, then in a console on the RPi type:
 
 `sudo -s`
+
 `mavproxy.py --master=/dev/ttyS0 --baudrate 921600 --aircraft MyCopter`
 
 ### Note
 
-> For Raspberry Pi 3B+, the bluetooth module occupied uart serial port. To disable the bluetooth, add dtoverlay=pi-disable-bt and enable_uart=1 at the end of /boot/config.txt. Once MAVProxy has started you should be able to type in the following command to display the ARMING_CHECK parameters value> 
+> For Raspberry Pi 3B+, the bluetooth module occupied uart serial port. To disable the bluetooth, add `dtoverlay=pi-disable-bt and enable_uart=1` at the end of `/boot/config.txt`. Once MAVProxy has started you should be able to type in the following command to display the ARMING_CHECK parameters value
 
 `param show ARMING_CHECK`
+
 `param set ARMING_CHECK 0`
+
 `arm throttle`
+
 ![](https://github.com/pkrana0005/Controlling-Pixhawk-with-RaspberryPi3/blob/master/Images/07.jpg)
 
 ### Note
 
-> If you get an error about not being able to find log files or if this example otherwise doesn’t run properly, make sure that you haven’t accidentally assigned these files to another username, such as Root.> 
+> If you get an error about not being able to find log files or if this example otherwise doesn’t run properly, make sure that you haven’t accidentally assigned these files to another username, such as Root. 
 
 Entering the following at the Linux command line will ensure that all files belong to the standard Pi login account:
+
 `sudo chown -R pi /home/pi`
 
 
@@ -133,33 +139,44 @@ Entering the following at the Linux command line will ensure that all files belo
 ## UAV MAVProxyConfiguration
 
 This section contains topics showing how to query and set vehicle configuration.
-●	Arming and Disarming
-●	Waypoints
-●	Geofence
-●	Rally Points
-●	Parameters
-●	Flight Modes
-●	Calibration
-●	System Commands
+* Arming and Disarming
+* Waypoints
+* Geofence
+* Rally Points
+* Parameters
+* Flight Modes
+* Calibration
+* System Commands
 
 ### Arming and Disarming
 The UAV can be remotely armed and disarmed.
+
 **Arming**
+
 The APM can be armed by:
+
 `arm throttle`
 
 **Disarming**
+
 The APM can be disarmed by:
+
 `disarm`
 
 **Safety Switch**
+
 The safety switch can be remotely turned on and off via:
+
 `arm safetyon`
+
 `arm safetyoff`
 
 **Arming Checks**
+
 The individual arming checks can be enabled or disabled as per:
+
 `arm check X`
+
 `arm uncheck X`
 
 Where X can be: all, baro, compass, gps, ins, params, rc, voltage, battery, airspeed, logging, switch, gps_config
@@ -180,6 +197,7 @@ wp load filename.txt
 **wp save**
 
 Save the set of current waypoints to file.
+
 `wp save filename.txt`
 
 **wp clear**
@@ -189,11 +207,13 @@ Delete all waypoints from the PIXHAWK. It is not recommended to do this during a
 **wp update**
 
 Similar to wp load, except only a single specified waypoint is loaded.
+
 `wp update filename.txt 6`
 
 **wp move**
 
 Move a specific waypoint to a new location. When entered, a new location can be selected on the map window. If a DTED map is available, the AGL height of the waypoint will be maintained. This requires the map module to be loaded.
+
 `wp move 6`
 
 **wp loop**
@@ -203,16 +223,19 @@ Closes the loop on a mission, allowing the PIXHAWK to repeat a mission.
 `wp remove`
 
 **Remove a specific waypoint from the mission.**
+
 `wp remove 6`
 
 **wp set**
 
 The the specified waypoint as the current waypoint. The mission will be run from this waypoint onwards. If the APM is running in AUTO mode, it will go to this waypoint immediately.
+
 `wp set 6`
 
 **wp undo**
 
 Reverts the last waypoint change or edit. Only the last change made via the wp command can be undone.
+
 `wp undo`
 
 **Using a GUI**
@@ -322,6 +345,7 @@ View all current parameters on the APM.
 **param set**
 
 Change a specified parameter to a particular value.
+
 `param set FLTMODE1 9`
 
 **param save**
@@ -332,32 +356,38 @@ Save all current parameters on the APM to file.
 **param load**
 
 Load parameters from file to the APM. Only the parameters in the file will be overwritten.
+
 `param load filename.parm`
 
 **param diff**
 
 View the differences between the parameters in a file and what is currently on the APM.
+
 `param diff filename.parm`
 
 **Wildcards**
 
 Any of the above commands can be filtered by using wildcards, if only a particular subset of parameters needs to be manipulated.
+
 `param show FLTMODE*`
+
 `param load RC1*`
 
 **param download**
 
 Downloads the parameter definitions from the Internet and into a local cache.
+
 `param download`
 
 **param help**
 
 Shows further information (usage, notes) of the specified parameter.
+
 `param help FLTMODE1`
 
 ### Flight Modes
 
-Flight modes can be directly entered on the command line. This will send the appropriate command to the APM. Use > mode n>  to change mode, where n is the desired mode. To get a list of available modes, enter > mode> .
+Flight modes can be directly entered on the command line. This will send the appropriate command to the APM. Use **mode n**  to change mode, where n is the desired mode. To get a list of available modes, enter **mode** .
 
 **mode auto**
 
@@ -373,7 +403,7 @@ Enter Return to Launch mode.
 
 **mode manual**
 
-Enter manual mode. On Arducopter this is equivalent to > STABILIZE mode> 
+Enter manual mode. On Arducopter this is equivalent to **STABILIZE mode**
 
 **mode fbwa**
 
@@ -381,13 +411,13 @@ Enter Fly By Wire A mode. Applicable on fixed wing APM’s only.
 
 **land**
 
-Enter > LAND mode> . Note this is only applicable on fixed wing APM’s.
+Enter **LAND mode**. Note this is only applicable on fixed wing APM’s.
 
 A specific mode is guided. By entering guided alt (where alt is the desired altitude), the user can the select a point on the map window and the UAV will immediately begin flying towards that point.
 
 **guided**
 
-Fly to the last clicked point on the map, or specified longitude and latitude. Requires an altitude: > guided ALTITUDE>  or > guided LAT LON ALTITUDE> 
+Fly to the last clicked point on the map, or specified longitude and latitude. Requires an altitude: **guided ALTITUDE** or **guided LAT LON ALTITUDE**
 
 **Calibration**
 
@@ -437,39 +467,38 @@ Do a >AHRS trim>
 
 There are a number of overall system and miscellaneous commands:
 
-`reboot`
+`reboot`:
 Reboots the APM.
 
-`setup`
+`setup`:
 Goes into the setup (CLI) mode of the APM.
 
-`rc`
-
+`rc`:
 Override a RC (input) channel. This value remains in effect until a value of 0 is set. Uses the form of rc chan value. Use all to set a global value for all RC channels.
-> rc 1 1000
-rc all 0> 
+`rc 1 1000`
+`rc all 0`
 
-`time`
+`time`:
 Displays the current time from the autopilot, if supported. The time in brackets is the ground station time.
 
-`script`
+`script`:
 Runs a text file containing MAVProxy commands, much like the Startup Scripts.
 
-`shell`
+`shell`:
 Run a shell command.
 
-`status`
+`status`:
 Shows the latest packets received from the autopilot. Useful for reading the state of the UAV.
 
-`exit`
+`exit`:
 Exits MAVProxy.
 
 ### Note
-> This requires the “requireexit” option to be true in order to work. This can be done via the following command:> 
+> This requires the “requireexit” option to be true in order to work. This can be done via the following command:
 
 `set requireexit True`
 
-Whenever the RPi connects to the Pixhawk, three files will be created in the > /home/pi/MyCopter/logs/YYYY-MM-DD>  directory:
+Whenever the RPi connects to the Pixhawk, three files will be created in the `/home/pi/MyCopter/logs/YYYY-MM-DD` directory:
 
 ●	`mav.parm` : a text file with all the parameter values from the Pixhawk
 
