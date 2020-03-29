@@ -33,15 +33,15 @@ The easiest way to setup the RPi is to flash one of the existing APSync images:
 ### Setting up the Pixhawk
 
 Connect to the Pixhawk with a ground station (i.e. Mission Planner) and set the following parameters:
-*  **SERIAL2_PROTOCOL = 1**  (the default) to enable MAVLink on the serial port.
-*  **SERIAL2_BAUD = 921**  so the Pixhawk can communicate with the RPi at 921600 baud.
-*  **LOG_BACKEND_TYPE = 3**  if you are using APSync to stream the dataflash log files to the RPi
+*  **SERIAL2_PROTOCOL = 1**    (the default) to enable MAVLink on the serial port.
+*  **SERIAL2_BAUD = 921**    so the Pixhawk can communicate with the RPi at 921600 baud.
+*  **LOG_BACKEND_TYPE = 3**    if you are using APSync to stream the dataflash log files to the RPi
 
 ### Connecting to RPi with an SSH/Telnet client
 
 ### Note
 
-> These steps assume that you have set-up your RPi so that it is running Raspbian. These instructions are not required if you are using APSync as described above.> 
+> These steps assume that you have set-up your RPi so that it is running Raspbian. These instructions are not required if you are using APSync as described above. 
 
 To avoid the requirement to plug a keyboard, mouse and HDMI screen into your RPi it is convenient to be able to connect from your Desktop/Laptop computer to your RPi using an SSH/Telnet client such as PuTTY.
 1.	Connect the RPi to your local network by one of the following methods:
@@ -70,15 +70,19 @@ If the first fails then there is a problem with the internet.
 
 After the internet connection is confirmed to be working install these packages:
 
-`sudo apt-get update    #Update the list of packages in the software center`
+`sudo apt-get update`    #Update the list of packages in the software center
+
 `sudo apt-get install screen python-wxgtk2.8 python-matplotlib python-opencv python-pip python-numpy python-dev libxml2-dev libxslt-dev python-lxml`
+
 `sudo pip install future`
+
 `sudo pip install pymavlink`
+
 `sudo pip install mavproxy`
 
 ### Note
 
-> The packages are mostly the same as when setting up SITL. Reply Reply ‘y’ when prompted re additional disk space.> 
+> The packages are mostly the same as when setting up SITL. Reply Reply ‘y’ when prompted re additional disk space.
 
 ### Disable the OS control of the serial port
 
@@ -89,7 +93,7 @@ Type:
 And in the utility, select “Advanced Options”:
 ![](https://github.com/pkrana0005/Controlling-Pixhawk-with-RaspberryPi3/blob/master/Images/05.jpg)
 
-> RasPiConfiguration Utility: Serial Settings: Advanced Options> 
+> RasPiConfiguration Utility: Serial Settings: Advanced Options 
 
 And then “Serial” to disable OS use of the serial connection:
 ![](https://github.com/pkrana0005/Controlling-Pixhawk-with-RaspberryPi3/blob/master/Images/06.jpg)
@@ -98,8 +102,8 @@ And then “Serial” to disable OS use of the serial connection:
 
 > In the latest Rapbian Stretch, these settings will be found in “**Interfacing Options**”
 
-You may **disable** the > serial login shell>  and keep > serial interface>  **enabled**
-Reboot the Raspberry Pi when you are done.> 
+You may **disable** the  **serial login shell**  and keep **serial interface**  **enabled**
+Reboot the Raspberry Pi when you are done.
 
 ### Testing the connection
 
