@@ -2,23 +2,24 @@
 
 ## Communicating with Raspberry Pi_3_B+ via MAVLink
 This page explains how to connect and configure a Raspberry Pi (RPi) 3 B+ so that it is able to communicate with a Pixhawk flight controller using the MAVLink protocol over a serial connection. This can be used to perform additional tasks such as image recognition which simply cannot be done by the Pixhawk due to the memory requirements for storing images.
+
 ### Connecting the Pixhawk and RPi
 ![](https://github.com/pkrana0005/Controlling-Pixhawk-with-RaspberryPi3/blob/master/Images/01.jpg)
 
-Connect the Pixhawk’s TELEM2 port to the RPi’s Ground, TX and RX pins as shown in the image above. in functions can be found here.
-The RPi can be powered by connecting the red V+ cable to the +5V pin (as shown above) or from USB in (for example, using a separate 5V BEC hooked up to the USB power).
+Connect the Pixhawk’s **TELEM2 port** to the **RPi’s Ground**, **TX** and **RX** pins as shown in the image above. in functions can be found here.
+The RPi can be powered by connecting the red **V+ cable** to the **+5V pin**(as shown above) or from USB in (for example, using a separate 5V BEC hooked up to the USB power).
 
 ### Tip
 > Powering via USB is recommended as it is typically safer - because the input is regulated. If powering via USB, do not also connect the +5V pin as shown (still connect common ground) 
 
 ### Setup the RPi
 The easiest way to setup the RPi is to flash one of the existing APSync images:
-●	purchase a formatted 8GB or 16GB SD card (16GB is better because some 8GB cards will not be quite large enough to fit the image) and insert into your laptop/desktop computer’s SD card slot
-●	download the latest image from firmware.ardupilot.org. Look for the file starting with “apsync-rpi”.
-●	extract the image. On Windows you may use 7-zip.
-●	For Windows download and install Win32DiskImager and follow the instructions here.
-●	For Linux follow these instructions.
-●	For Mac follow these instructions.
+●* 	purchase a formatted 8GB or 16GB SD card (16GB is better because some 8GB cards will not be quite large enough to fit the image) and insert into your laptop/desktop computer’s SD card slot
+●* 	download the latest image from firmware.ardupilot.org. Look for the file starting with “apsync-rpi”.
+●* 	extract the image. On Windows you may use 7-zip.
+●* 	For Windows download and install Win32DiskImager and follow the instructions here.
+●* 	For Linux follow these instructions.
+●* 	For Mac follow these instructions.
 
 ### Note
 
